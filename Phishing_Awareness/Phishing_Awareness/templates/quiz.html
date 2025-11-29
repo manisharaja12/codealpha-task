@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="quiz-container">
+    <h1>Phishing Awareness Quiz</h1>
+    <p>Test your knowledge and see how well you can identify phishing attempts!</p>
+
+    <div id="quiz-section">
+        <div id="quiz-questions"></div>
+        <div id="quiz-navigation">
+            <button id="prev-btn" class="btn btn-secondary" disabled>Previous</button>
+            <button id="next-btn" class="btn btn-primary">Next</button>
+            <button id="submit-btn" class="btn btn-success" style="display: none;">Submit Quiz</button>
+        </div>
+    </div>
+
+    <div id="results-section" style="display: none;">
+        <h2>Quiz Results</h2>
+        <div id="score-display"></div>
+        <div id="detailed-results"></div>
+        <button id="retake-btn" class="btn btn-primary">Retake Quiz</button>
+    </div>
+
+    <div class="quiz-tips">
+        <h3>💡 Quiz Tips:</h3>
+        <ul>
+            <li>Read each question carefully</li>
+            <li>Think about the red flags you learned in training</li>
+            <li>Consider what legitimate organizations would actually do</li>
+            <li>When in doubt, choose the most secure option</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

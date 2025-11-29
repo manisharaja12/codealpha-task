@@ -1,0 +1,56 @@
+{
+  "report_id": "RPT-20240115-001",
+  "generated": "2025-11-27T18:07:53.186315",
+  "period": "2024-01-15 00:00:00 to 2024-01-15 23:59:59",
+  "summary": {
+    "total_alerts": 1247,
+    "critical_alerts": 23,
+    "high_alerts": 156,
+    "medium_alerts": 892,
+    "low_alerts": 176,
+    "blocked_ips": 15,
+    "incidents_created": 23,
+    "automated_responses": 38
+  },
+  "top_threats": [
+    {
+      "ip": "192.168.1.100",
+      "alerts": 45,
+      "type": "Brute Force"
+    },
+    {
+      "ip": "203.0.113.10",
+      "alerts": 32,
+      "type": "Port Scan"
+    },
+    {
+      "ip": "10.0.0.50",
+      "alerts": 28,
+      "type": "Malware"
+    },
+    {
+      "ip": "198.51.100.5",
+      "alerts": 19,
+      "type": "Web Attack"
+    },
+    {
+      "ip": "192.0.2.15",
+      "alerts": 15,
+      "type": "DoS"
+    }
+  ],
+  "attack_categories": {
+    "Brute Force": 498,
+    "Port Scans": 374,
+    "DoS/DDoS": 249,
+    "Web Attacks": 87,
+    "Malware": 39
+  },
+  "recommendations": [
+    "Implement rate limiting for repeated offenders",
+    "Update firewall rules based on attack patterns",
+    "Schedule security awareness training",
+    "Review and update detection rules",
+    "Conduct threat hunting exercise"
+  ]
+}

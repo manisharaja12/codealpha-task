@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="examples-container">
+    <h1>Real-World Phishing Examples</h1>
+    <p>Learn to identify phishing attempts by analyzing these real-world examples:</p>
+
+    <div class="example-card">
+        <h3>📧 Phishing Email Example</h3>
+        <div class="email-mockup">
+            <div class="email-header">
+                <strong>From:</strong> security@paypaI.com<br>
+                <strong>Subject:</strong> Urgent: Verify Your Account Now!
+            </div>
+            <div class="email-body">
+                <p>Dear Valued Customer,</p>
+                <p>Your PayPal account has been temporarily limited due to suspicious activity. You must verify your account within 24 hours or it will be permanently suspended.</p>
+                <p><a href="#" class="fake-link">Click here to verify your account immediately</a></p>
+                <p>Thank you,<br>PayPal Security Team</p>
+            </div>
+        </div>
+        <div class="red-flags">
+            <h4>🚩 Red Flags Identified:</h4>
+            <ul>
+                <li>Misspelled domain: "paypaI.com" (capital i instead of l)</li>
+                <li>Urgent, threatening language</li>
+                <li>Generic greeting "Dear Valued Customer"</li>
+                <li>Suspicious link destination</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="example-card">
+        <h3>🌐 Fake Website Example</h3>
+        <div class="website-mockup">
+            <div class="fake-url">https://amazom-security.com/login</div>
+            <div class="fake-site">
+                <h2>Amazon Account Verification</h2>
+                <p>Please enter your login credentials to verify your account:</p>
+                <form class="fake-form">
+                    <input type="email" placeholder="Email" disabled>
+                    <input type="password" placeholder="Password" disabled>
+                    <button type="button" disabled>Login</button>
+                </form>
+            </div>
+        </div>
+        <div class="red-flags">
+            <h4>🚩 Red Flags Identified:</h4>
+            <ul>
+                <li>Misspelled domain: "amazom" instead of "amazon"</li>
+                <li>Suspicious subdomain "security"</li>
+                <li>Poor website design quality</li>
+                <li>Requesting login credentials unnecessarily</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="interactive-section">
+        <h3>🔍 Interactive Analysis</h3>
+        <p>Click on the suspicious elements below to reveal why they're dangerous:</p>
+        <div class="interactive-email">
+            <div class="clickable-element" data-info="This domain uses a capital 'I' instead of lowercase 'l' - a common phishing trick">
+                From: security@paypaI.com
+            </div>
+            <div class="clickable-element" data-info="Urgency is a common social engineering tactic to make you act without thinking">
+                Subject: URGENT - Account will be closed!
+            </div>
+            <div class="clickable-element" data-info="Legitimate companies rarely ask for sensitive information via email">
+                Please confirm your password and SSN immediately
+            </div>
+        </div>
+        <div id="info-display"></div>
+    </div>
+
+    <div class="checker-tools">
+        <h2>🔍 Safety Checker Tools</h2>
+        
+        <div class="checker-section">
+            <h3>📧 Email Safety Checker</h3>
+            <div class="email-checker">
+                <textarea id="email-input" placeholder="Paste email content here to check if it's safe..."></textarea>
+                <input type="text" id="sender-input" placeholder="Enter sender email address">
+                <button onclick="checkEmail()" class="btn btn-primary">Check Email Safety</button>
+                <div id="email-result"></div>
+            </div>
+        </div>
+        
+        <div class="checker-section">
+            <h3>🌐 Website Safety Checker</h3>
+            <div class="website-checker">
+                <input type="url" id="url-input" placeholder="Enter website URL to check if it's safe...">
+                <button onclick="checkWebsite()" class="btn btn-primary">Check Website Safety</button>
+                <div id="website-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-prompt">
+        <h3>Ready to test your skills?</h3>
+        <a href="/quiz" class="btn btn-primary">Take the Quiz</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const clickableElements = document.querySelectorAll('.clickable-element');
+    const infoDisplay = document.getElementById('info-display');
+    
+    clickableElements.forEach(element => {
+        element.addEventListener('click', function() {
+            const info = this.getAttribute('data-info');
+            infoDisplay.innerHTML = `<div class="info-popup">💡 ${info}</div>`;
+            infoDisplay.style.display = 'block';
+        });
+    });
+});
+
+function checkEmail() {
+    const emailContent = document.getElementById('email-input').value;
+    const senderEmail = document.getElementById('sender-input').value;
+    const resultDiv = document.getElementById('email-result');
+    
+    if (!emailContent || !senderEmail) {
+        resultDiv.innerHTML = '<div class="warning">Please enter both email content and sender address</div>';
+        return;
+    }
+    
+    const redFlags = [];
+    let riskLevel = 'low';
+    
+    // Check for suspicious patterns
+    if (emailContent.toLowerCase().includes('urgent') || emailContent.toLowerCase().includes('immediate')) {
+        redFlags.push('Uses urgent language');
+        riskLevel = 'medium';
+    }
+    if (emailContent.toLowerCase().includes('click here') || emailContent.toLowerCase().includes('verify now')) {
+        redFlags.push('Contains suspicious links');
+        riskLevel = 'high';
+    }
+    if (emailContent.toLowerCase().includes('password') || emailContent.toLowerCase().includes('account suspended')) {
+        redFlags.push('Requests sensitive information');
+        riskLevel = 'high';
+    }
+    if (senderEmail.includes('paypaI') || senderEmail.includes('amazom') || senderEmail.includes('microsft')) {
+        redFlags.push('Suspicious sender domain (possible typosquatting)');
+        riskLevel = 'high';
+    }
+    if (!senderEmail.includes('@') || senderEmail.split('@')[1].includes('-')) {
+        redFlags.push('Invalid or suspicious email format');
+        riskLevel = 'medium';
+    }
+    
+    let resultClass = riskLevel === 'high' ? 'danger' : riskLevel === 'medium' ? 'warning' : 'safe';
+    let resultIcon = riskLevel === 'high' ? '⚠️' : riskLevel === 'medium' ? '🔶' : '✅';
+    let resultText = riskLevel === 'high' ? 'HIGH RISK - Likely Phishing' : riskLevel === 'medium' ? 'MEDIUM RISK - Be Cautious' : 'LOW RISK - Appears Safe';
+    
+    resultDiv.innerHTML = `
+        <div class="result ${resultClass}">
+            <h4>${resultIcon} ${resultText}</h4>
+            ${redFlags.length > 0 ? `
+                <p><strong>Red Flags Detected:</strong></p>
+                <ul>${redFlags.map(flag => `<li>${flag}</li>`).join('')}</ul>
+            ` : '<p>No obvious red flags detected, but always verify through official channels.</p>'}
+        </div>
+    `;
+}
+
+function checkWebsite() {
+    const url = document.getElementById('url-input').value;
+    const resultDiv = document.getElementById('website-result');
+    
+    if (!url) {
+        resultDiv.innerHTML = '<div class="warning">Please enter a website URL</div>';
+        return;
+    }
+    
+    const redFlags = [];
+    let riskLevel = 'low';
+    
+    // Check for suspicious patterns
+    if (!url.startsWith('https://')) {
+        redFlags.push('Not using secure HTTPS protocol');
+        riskLevel = 'medium';
+    }
+    if (url.includes('paypaI') || url.includes('amazom') || url.includes('microsft') || url.includes('gooogle')) {
+        redFlags.push('Suspicious domain (possible typosquatting)');
+        riskLevel = 'high';
+    }
+    if (url.includes('-security') || url.includes('-verify') || url.includes('-login')) {
+        redFlags.push('Suspicious subdomain patterns');
+        riskLevel = 'high';
+    }
+    if (url.includes('.tk') || url.includes('.ml') || url.includes('.ga')) {
+        redFlags.push('Uses suspicious free domain extension');
+        riskLevel = 'medium';
+    }
+    if (url.length > 50) {
+        redFlags.push('Unusually long URL');
+        riskLevel = 'medium';
+    }
+    
+    let resultClass = riskLevel === 'high' ? 'danger' : riskLevel === 'medium' ? 'warning' : 'safe';
+    let resultIcon = riskLevel === 'high' ? '⚠️' : riskLevel === 'medium' ? '🔶' : '✅';
+    let resultText = riskLevel === 'high' ? 'HIGH RISK - Likely Malicious' : riskLevel === 'medium' ? 'MEDIUM RISK - Be Cautious' : 'LOW RISK - Appears Safe';
+    
+    resultDiv.innerHTML = `
+        <div class="result ${resultClass}">
+            <h4>${resultIcon} ${resultText}</h4>
+            ${redFlags.length > 0 ? `
+                <p><strong>Red Flags Detected:</strong></p>
+                <ul>${redFlags.map(flag => `<li>${flag}</li>`).join('')}</ul>
+            ` : '<p>No obvious red flags detected, but always verify legitimacy before entering sensitive information.</p>'}
+        </div>
+    `;
+}
+</script>
+{% endblock %}

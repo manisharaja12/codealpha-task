@@ -1,0 +1,14 @@
+{
+  "suricata_log": "logs/eve.json",
+  "block_threshold": 5,
+  "email_alerts": false,
+  "smtp_server": "smtp.gmail.com",
+  "smtp_port": 587,
+  "email_user": "your_email@gmail.com",
+  "email_pass": "your_password",
+  "alert_email": "admin@company.com",
+  "auto_block": true,
+  "log_level": "INFO",
+  "dashboard_update_interval": 30,
+  "alert_retention_days": 30
+}

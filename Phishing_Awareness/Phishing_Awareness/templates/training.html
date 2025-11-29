@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="training-container">
+    <h1>Phishing Awareness Training Module</h1>
+    
+    <div class="module-section">
+        <h2>🎯 What is Phishing?</h2>
+        <p>Phishing is a cybercrime where attackers impersonate legitimate organizations to steal sensitive information like passwords, credit card numbers, or personal data.</p>
+    </div>
+
+    <div class="module-section">
+        <h2>📧 Recognizing Phishing Emails</h2>
+        <div class="warning-signs">
+            <h3>Red Flags to Watch For:</h3>
+            <ul>
+                <li>Urgent or threatening language</li>
+                <li>Generic greetings ("Dear Customer")</li>
+                <li>Suspicious sender addresses</li>
+                <li>Poor grammar and spelling</li>
+                <li>Unexpected attachments</li>
+                <li>Requests for sensitive information</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="module-section">
+        <h2>🌐 Identifying Fake Websites</h2>
+        <div class="website-tips">
+            <ul>
+                <li>Check the URL carefully for misspellings</li>
+                <li>Look for HTTPS and valid certificates</li>
+                <li>Verify the website design and quality</li>
+                <li>Be cautious of pop-ups asking for information</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="module-section">
+        <h2>🧠 Social Engineering Tactics</h2>
+        <div class="tactics-grid">
+            <div class="tactic-card">
+                <h4>Authority</h4>
+                <p>Pretending to be from IT, management, or government</p>
+            </div>
+            <div class="tactic-card">
+                <h4>Urgency</h4>
+                <p>Creating false deadlines to pressure quick action</p>
+            </div>
+            <div class="tactic-card">
+                <h4>Fear</h4>
+                <p>Threatening account closure or legal action</p>
+            </div>
+            <div class="tactic-card">
+                <h4>Curiosity</h4>
+                <p>Using intriguing subject lines to get attention</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="module-section">
+        <h2>🛡️ Best Practices</h2>
+        <div class="best-practices">
+            <ul>
+                <li>Always verify sender identity through separate channels</li>
+                <li>Never click suspicious links or download attachments</li>
+                <li>Use multi-factor authentication when available</li>
+                <li>Keep software and browsers updated</li>
+                <li>Report suspicious emails to IT security</li>
+                <li>When in doubt, don't click - ask for help</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="module-actions">
+        <a href="/examples" class="btn btn-primary">View Examples</a>
+        <a href="/quiz" class="btn btn-secondary">Test Your Knowledge</a>
+    </div>
+</div>
+{% endblock %}

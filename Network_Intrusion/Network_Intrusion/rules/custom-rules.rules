@@ -1,0 +1,37 @@
+# Custom NIDS Detection Rules
+
+# Port Scan Detection
+alert tcp any any -> $HOME_NET any (msg:"NIDS: Port Scan Detected"; flags:S; threshold: type both, track by_src, count 10, seconds 60; sid:1000001; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"NIDS: TCP SYN Flood Attack"; flags:S; threshold: type both, track by_src, count 50, seconds 10; sid:1000002; rev:1;)
+
+# Brute Force Login Attempts
+alert tcp any any -> $HOME_NET 22 (msg:"NIDS: SSH Brute Force Attack"; content:"SSH"; threshold: type both, track by_src, count 5, seconds 60; sid:1000003; rev:1;)
+alert tcp any any -> $HOME_NET 21 (msg:"NIDS: FTP Brute Force Attack"; content:"530 Login incorrect"; threshold: type both, track by_src, count 5, seconds 60; sid:1000004; rev:1;)
+alert tcp any any -> $HOME_NET 3389 (msg:"NIDS: RDP Brute Force Attack"; threshold: type both, track by_src, count 10, seconds 300; sid:1000005; rev:1;)
+
+# Suspicious Traffic Patterns
+alert tcp any any -> $HOME_NET any (msg:"NIDS: Suspicious Large Data Transfer"; dsize:>1000000; sid:1000006; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"NIDS: Potential Data Exfiltration"; content:"password"; content:"username"; distance:0; within:100; sid:1000007; rev:1;)
+alert tcp any any -> $HOME_NET 80 (msg:"NIDS: HTTP POST with Suspicious Content"; content:"POST"; http_method; content:"cmd"; http_client_body; sid:1000008; rev:1;)
+
+# Malicious Payload Signatures
+alert tcp any any -> $HOME_NET any (msg:"NIDS: Potential Shell Code"; content:"|90 90 90 90|"; sid:1000009; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"NIDS: SQL Injection Attempt"; content:"union select"; nocase; sid:1000010; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"NIDS: XSS Attack Attempt"; content:"<script"; nocase; sid:1000011; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"NIDS: Command Injection"; content:"cmd.exe"; nocase; sid:1000012; rev:1;)
+
+# Network Reconnaissance
+alert icmp any any -> $HOME_NET any (msg:"NIDS: ICMP Ping Sweep"; threshold: type both, track by_src, count 10, seconds 60; sid:1000013; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"NIDS: TCP Connect Scan"; flags:S; threshold: type both, track by_src, count 20, seconds 60; sid:1000014; rev:1;)
+
+# Malware Communication
+alert tcp $HOME_NET any -> any any (msg:"NIDS: Potential Botnet Communication"; content:"bot"; content:"cmd"; distance:0; within:50; sid:1000015; rev:1;)
+alert dns any any -> any any (msg:"NIDS: Suspicious DNS Query"; content:"malware"; nocase; sid:1000016; rev:1;)
+
+# DoS/DDoS Detection
+alert tcp any any -> $HOME_NET 80 (msg:"NIDS: HTTP Flood Attack"; threshold: type both, track by_src, count 100, seconds 10; sid:1000017; rev:1;)
+alert udp any any -> $HOME_NET 53 (msg:"NIDS: DNS Amplification Attack"; threshold: type both, track by_src, count 50, seconds 10; sid:1000018; rev:1;)
+
+# Lateral Movement
+alert tcp $HOME_NET any -> $HOME_NET 445 (msg:"NIDS: SMB Lateral Movement"; content:"SMB"; sid:1000019; rev:1;)
+alert tcp $HOME_NET any -> $HOME_NET 135 (msg:"NIDS: RPC Lateral Movement"; sid:1000020; rev:1;)

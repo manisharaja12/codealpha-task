@@ -1,0 +1,93 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    NETWORK INTRUSION DETECTION SYSTEM                       ║
+║                           SECURITY DASHBOARD                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📊 SECURITY OVERVIEW (Last 24 Hours)
+═══════════════════════════════════════════════════════════════════════════════
+┌─────────────────────┬─────────────────────┬─────────────────────┬─────────────┐
+│   Total Alerts      │  Critical Alerts    │   Blocked IPs       │ Active      │
+│         10          │           9         │         15          │ Threats │
+│                     │                     │                     │    8    │
+└─────────────────────┴─────────────────────┴─────────────────────┴─────────────┘
+
+🎯 ALERT SEVERITY DISTRIBUTION
+═══════════════════════════════════════════════════════════════════════════════
+Critical (Severity 1): ████████ (4)
+High     (Severity 2): ██████████ (5)
+Medium   (Severity 3): ██ (1)
+Low      (Severity 4):  (0)
+
+🚨 TOP ATTACKING IPs
+═══════════════════════════════════════════════════════════════════════════════
+1. 192.168.1.100   ██████ (2 alerts)
+2. 203.0.113.10    ███ (1 alerts)
+3. 198.51.100.5    ███ (1 alerts)
+4. 10.0.0.50       ███ (1 alerts)
+5. 192.0.2.15      ███ (1 alerts)
+
+📈 ATTACK TIMELINE (Hourly Distribution)
+═══════════════════════════════════════════════════════════════════════════════
+14:00 ░░░░░░░░░░░░░░░░░░░░ (0)
+15:00 ████████████████████ (10)
+16:00 ████████░░░░░░░░░░░░ (6)
+17:00 ████░░░░░░░░░░░░░░░░ (3)
+18:00 ██░░░░░░░░░░░░░░░░░░ (1)
+
+🔍 ATTACK TYPE BREAKDOWN
+═══════════════════════════════════════════════════════════════════════════════
+Brute Force Attacks: ████████████████░░░░ (40%)
+Port Scans:          ████████████░░░░░░░░ (30%)
+DoS/DDoS:           ████████░░░░░░░░░░░░ (20%)
+Malware Activity:    ████░░░░░░░░░░░░░░░░ (10%)
+
+🚫 RECENTLY BLOCKED IPs
+═══════════════════════════════════════════════════════════════════════════════
+• 192.168.1.100  → SSH Brute Force (Blocked: 14:30)
+• 203.0.113.10   → Port Scanning (Blocked: 14:31)
+• 10.0.0.50      → Malware Activity (Blocked: 14:33)
+• 198.51.100.10  → RDP Brute Force (Blocked: 14:38)
+
+📋 RECENT SECURITY ALERTS
+═══════════════════════════════════════════════════════════════════════════════
+🟡 14:35 | 172.16.1.25     | NIDS: SMB Lateral Movement
+🟠 14:36 | 192.168.1.100   | NIDS: FTP Brute Force Attack
+🟠 14:37 | 203.0.113.25    | NIDS: HTTP Flood Attack
+🔴 14:38 | 198.51.100.10   | NIDS: RDP Brute Force Attack
+🔴 14:39 | 10.0.0.75       | NIDS: Potential Botnet Communication
+
+⚡ AUTOMATED RESPONSES TAKEN
+═══════════════════════════════════════════════════════════════════════════════
+• 15 IPs automatically blocked via firewall rules
+• 8 email notifications sent to security team
+• 23 incidents logged for investigation
+• 3 hosts quarantined for analysis
+
+📊 SYSTEM PERFORMANCE
+═══════════════════════════════════════════════════════════════════════════════
+┌─────────────────────┬─────────────────────┬─────────────────────┐
+│   Packets/Second    │   Detection Rate    │   Response Time     │
+│       12,450        │       99.2%         │      < 100ms        │
+└─────────────────────┴─────────────────────┴─────────────────────┘
+
+🔧 SYSTEM STATUS
+═══════════════════════════════════════════════════════════════════════════════
+✅ Suricata Engine:     Running (PID: 1234)
+✅ NIDS Monitor:        Active (Processing alerts)
+✅ Web Dashboard:       Online (http://localhost:3000)
+✅ Response Handler:    Ready (Auto-blocking enabled)
+✅ Log Rotation:        Configured (Daily rotation)
+
+📝 RECOMMENDATIONS
+═══════════════════════════════════════════════════════════════════════════════
+1. Investigate repeated attacks from 192.168.1.100
+2. Review firewall rules for blocked IPs
+3. Update threat intelligence feeds
+4. Schedule security team briefing for critical alerts
+5. Consider implementing rate limiting for high-traffic sources
+
+═══════════════════════════════════════════════════════════════════════════════
+Dashboard generated: 2025-11-27 18:07:53
+Next update: 18:12:53
+═══════════════════════════════════════════════════════════════════════════════

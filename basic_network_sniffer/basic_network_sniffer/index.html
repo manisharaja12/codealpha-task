@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Sniffer Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Network Sniffer Dashboard</h1>
+            <div class="status-indicator">
+                <span id="statusText">Ready</span>
+                <div id="statusDot" class="status-dot stopped"></div>
+            </div>
+            <div class="controls">
+                <button id="startBtn" class="btn start">Start Capture</button>
+                <button id="stopBtn" class="btn stop" disabled>Stop Capture</button>
+                <button id="clearBtn" class="btn clear">Clear</button>
+                <button id="exportBtn" class="btn export">Export CSV</button>
+                <button id="pauseBtn" class="btn pause" disabled>Pause</button>
+                <button id="saveBtn" class="btn save">Save Session</button>
+                <button id="loadBtn" class="btn load">Load Session</button>
+                <button id="alertsBtn" class="btn alerts" onclick="toggleAlerts()">🔔 Alerts</button>
+                <button id="searchBtn" class="btn search" onclick="toggleSearch()">🔍 Search</button>
+            </div>
+            
+            <!-- Real-time Alerts Panel -->
+            <div id="alertsPanel" class="alerts-panel" style="display:none;">
+                <h4>🚨 Real-time Security Alerts</h4>
+                <div id="alertsList"></div>
+            </div>
+            
+            <!-- Advanced Search Panel -->
+            <div id="searchPanel" class="search-panel" style="display:none;">
+                <h4>🔍 Advanced Packet Search</h4>
+                <div class="search-controls">
+                    <input type="text" id="payloadSearch" placeholder="Search in payload...">
+                    <input type="text" id="timeSearch" placeholder="Time range (HH:MM-HH:MM)">
+                    <select id="sizeFilter">
+                        <option value="all">All Sizes</option>
+                        <option value="small">Small (&lt;100B)</option>
+                        <option value="medium">Medium (100-1000B)</option>
+                        <option value="large">Large (&gt;1000B)</option>
+                    </select>
+                    <button onclick="advancedSearch()" class="btn small">Search</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label>Protocol Filter:</label>
+                <select id="protocolFilter">
+                    <option value="all">All Protocols</option>
+                    <option value="TCP">TCP</option>
+                    <option value="UDP">UDP</option>
+                    <option value="ICMP">ICMP</option>
+                    <option value="HTTP">HTTP</option>
+                    <option value="HTTPS">HTTPS</option>
+                    <option value="DNS">DNS</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>IP Filter:</label>
+                <input type="text" id="ipFilter" placeholder="Filter by IP address">
+            </div>
+            <div class="filter-group">
+                <label>Port Filter:</label>
+                <input type="text" id="portFilter" placeholder="Filter by port">
+            </div>
+            <div class="filter-group">
+                <label>Threat Level:</label>
+                <select id="threatFilter">
+                    <option value="all">All Levels</option>
+                    <option value="high">High Risk</option>
+                    <option value="medium">Medium Risk</option>
+                    <option value="low">Low Risk</option>
+                    <option value="safe">Safe</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Capture Speed:</label>
+                <select id="speedControl" onchange="changeSpeed()">
+                    <option value="slow">Slow (2s)</option>
+                    <option value="normal" selected>Normal (1s)</option>
+                    <option value="fast">Fast (0.5s)</option>
+                    <option value="turbo">Turbo (0.2s)</option>
+                </select>
+            </div>
+            <button id="applyFilters" class="btn filter" onclick="applyFilters()">Apply Filters</button>
+            <button id="resetFilters" class="btn reset" onclick="resetFilters()">Reset</button>
+            <button onclick="autoFilter()" class="btn auto">Auto Filter</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Packets</h3>
+                <span id="totalPackets">0</span>
+                <div class="trend" id="totalTrend">↑ 0%</div>
+            </div>
+            <div class="stat-card">
+                <h3>TCP Packets</h3>
+                <span id="tcpPackets">0</span>
+                <div class="trend" id="tcpTrend">↑ 0%</div>
+            </div>
+            <div class="stat-card">
+                <h3>UDP Packets</h3>
+                <span id="udpPackets">0</span>
+                <div class="trend" id="udpTrend">↑ 0%</div>
+            </div>
+            <div class="stat-card">
+                <h3>Threats Detected</h3>
+                <span id="threatCount">0</span>
+                <div class="trend threat" id="threatTrend">⚠ 0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Data Volume</h3>
+                <span id="dataVolume">0 KB</span>
+                <div class="trend" id="volumeTrend">↑ 0 KB/s</div>
+            </div>
+            <div class="stat-card">
+                <h3>Unique IPs</h3>
+                <span id="uniqueIPs">0</span>
+                <div class="trend" id="ipTrend">↑ 0</div>
+            </div>
+        </div>
+
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" data-tab="packets">Packet Capture</button>
+            <button class="tab-btn" data-tab="analysis">Traffic Analysis</button>
+            <button class="tab-btn" data-tab="topology">Network Map</button>
+            <button class="tab-btn" data-tab="threats">Threat Monitor</button>
+            <button class="tab-btn" data-tab="reports">Reports</button>
+        </div>
+
+        <div id="packets-tab" class="tab-content active">
+            <div class="packet-table">
+                <div class="table-header">
+                    <h3>Captured Packets</h3>
+                    <div class="table-controls">
+                        <button id="autoScrollBtn" class="btn small active" onclick="toggleAutoScroll()">Auto Scroll</button>
+                        <span class="packet-rate">Rate: <span id="packetRate">0</span> pkt/s</span>
+                        <button onclick="deepAnalysis()" class="btn small">Deep Analysis</button>
+                        <button onclick="detectAnomalies()" class="btn small anomaly">🔍 Anomalies</button>
+                        <button onclick="showStatistics()" class="btn small stats">📊 Stats</button>
+                        <button onclick="exportPDF()" class="btn small pdf">📄 PDF</button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Protocol</th>
+                            <th>Source IP</th>
+                            <th>Dest IP</th>
+                            <th>Src Port</th>
+                            <th>Dst Port</th>
+                            <th>Size</th>
+                            <th>Threat</th>
+                            <th>Payload</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="packetTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="analysis-tab" class="tab-content">
+            <div class="analysis-grid">
+                <div class="chart-container">
+                    <h3>Protocol Distribution</h3>
+                    <canvas id="protocolChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Traffic Over Time</h3>
+                    <canvas id="trafficChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Top Source IPs</h3>
+                    <canvas id="sourceChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Port Activity</h3>
+                    <canvas id="portChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="topology-tab" class="tab-content">
+            <div class="network-map">
+                <h3>Network Topology</h3>
+                <div id="networkCanvas" class="network-canvas">
+                    <div class="network-legend">
+                        <div class="legend-item"><span class="node local"></span> Local Network</div>
+                        <div class="legend-item"><span class="node external"></span> External</div>
+                        <div class="legend-item"><span class="node threat"></span> Threat</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="threats-tab" class="tab-content">
+            <div class="threat-monitor">
+                <h3>Security Threats</h3>
+                <div class="threat-alerts" id="threatAlerts">
+                    <div class="alert-item safe">
+                        <span class="alert-icon">✅</span>
+                        <div class="alert-content">
+                            <strong>System Status: Normal</strong>
+                            <p>No threats detected in the last 5 minutes</p>
+                        </div>
+                        <span class="alert-time">Now</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="reports-tab" class="tab-content">
+            <div class="reports-section">
+                <h3>Network Reports</h3>
+                <div class="report-controls">
+                    <button id="generateReport" class="btn primary">Generate Report</button>
+                    <button id="scheduleReport" class="btn secondary">Schedule Report</button>
+                    <select id="reportType">
+                        <option value="summary">Traffic Summary</option>
+                        <option value="security">Security Analysis</option>
+                        <option value="performance">Performance Report</option>
+                        <option value="detailed">Detailed Analysis</option>
+                    </select>
+                </div>
+                <div id="reportContent" class="report-content">
+                    <p>Select report type and click "Generate Report" to create analysis.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Packet Details Modal -->
+    <div id="packetModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Packet Details</h2>
+            <div id="packetDetails"></div>
+        </div>
+    </div>
+
+    <!-- Deep Analysis Modal -->
+    <div id="analysisModal" class="modal">
+        <div class="modal-content large">
+            <span class="close">&times;</span>
+            <h2>Deep Packet Analysis</h2>
+            <div id="analysisContent"></div>
+        </div>
+    </div>
+
+    <!-- Statistics Modal -->
+    <div id="statsModal" class="modal">
+        <div class="modal-content large">
+            <span class="close">&times;</span>
+            <h2>📊 Network Statistics</h2>
+            <div id="statsContent"></div>
+        </div>
+    </div>
+
+    <!-- Anomalies Modal -->
+    <div id="anomaliesModal" class="modal">
+        <div class="modal-content large">
+            <span class="close">&times;</span>
+            <h2>🔍 Network Anomalies</h2>
+            <div id="anomaliesContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="advanced-features.js"></script>
+</body>
+</html>
